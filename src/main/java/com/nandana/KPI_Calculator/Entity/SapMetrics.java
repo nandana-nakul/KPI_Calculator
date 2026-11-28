@@ -7,12 +7,15 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name ="sap_metric",uniqueConstraints = @UniqueConstraint(
-        name = "uk_jira_metrics_employee_year_month",
+        name = "uk_sap_metrics_employee_year_month",
         columnNames = {"employee_id", "year", "month"}))
 @Data
 public class SapMetrics {
     @Id
-    Integer  id ;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Integer id ;
+    String year;
+    String month;
     Integer working_days ;
     Integer days_present ;
     Integer approved_leave_days ;

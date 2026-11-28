@@ -11,14 +11,17 @@ import java.time.LocalDateTime;
         columnNames = {"employee_id", "year", "month"}))
 @Data
 public class JiraMetrics {
-
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     Integer id;
+    String year;
+    String month;
     Integer story_points_committed ;
     Integer story_points_completed ;
     Integer issues_resolved ;
     Integer bugs_resolved ;
-    Integer  bugs_reopened ;
+    Integer bugs_reopened ;
     LocalDateTime synced_at;
 
     @ManyToOne(fetch = FetchType.LAZY)

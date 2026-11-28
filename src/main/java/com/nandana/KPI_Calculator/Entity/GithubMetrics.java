@@ -5,19 +5,19 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "github_metrics",uniqueConstraints = @UniqueConstraint(
-        name = "uk_jira_metrics_employee_year_month",
+        name = "uk_github_metrics_employee_year_month",
         columnNames = {"employee_id", "year", "month"}))
 @Data
 
-public class GitHubMetrics {
-
+public class GithubMetrics {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Integer id ;
+    String year;
+    String month;
     Integer prs_merged ;
     Integer reviews_completed ;
     Integer commits ;

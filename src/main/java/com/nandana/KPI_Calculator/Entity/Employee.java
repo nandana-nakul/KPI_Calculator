@@ -1,9 +1,6 @@
 package com.nandana.KPI_Calculator.Entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -12,8 +9,8 @@ import java.time.LocalDateTime;
 @Table(name ="employee")
 @Data
 public class Employee {
-
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Integer id;
     String name ;
     String email;

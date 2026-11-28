@@ -1,6 +1,7 @@
 package com.nandana.KPI_Calculator.Controller;
 
 import com.nandana.KPI_Calculator.DTO.EmployeeResponse;
+import com.nandana.KPI_Calculator.DTO.MetricsResponse;
 import com.nandana.KPI_Calculator.Service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -21,18 +22,16 @@ public class EmployeeController {
         return employeeService.getEmployees(team);
     }
 
-
     @GetMapping("/employees/{id}")
     public EmployeeResponse getOneEmployee(@PathVariable Integer id)
     {
         return employeeService.getOne(id);
     }
 
-
-
-
-
-
-
+    @GetMapping("/employees/{id}/metrics")
+    public MetricsResponse getRawMetricsByMonth(@RequestParam String year,@RequestParam String month , @PathVariable Integer id)
+    {
+        return employeeService.getRawMetrics(year,month,id);
+    }
 
 }
