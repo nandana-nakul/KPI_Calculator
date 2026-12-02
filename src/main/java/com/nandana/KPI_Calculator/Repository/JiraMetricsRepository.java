@@ -10,7 +10,7 @@ import java.util.Optional;
 @Repository
 public interface JiraMetricsRepository extends JpaRepository<JiraMetrics,Integer> {
 
-    Optional<JiraMetrics> findByEmployeeIdAndYearAndMonth(Integer employeeId, String year, String month);
+    Optional<JiraMetrics> findByEmployeeIdAndYearAndMonth(Integer employeeId, Integer year, Integer month);
 
 }
 

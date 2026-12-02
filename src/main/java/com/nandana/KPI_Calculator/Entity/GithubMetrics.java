@@ -16,13 +16,20 @@ public class GithubMetrics {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Integer id ;
-    String year;
-    String month;
-    Integer prs_merged ;
-    Integer reviews_completed ;
+    @Column(nullable = false)
+    Integer year;
+    @Column(nullable = false)
+    Integer month;
+    @Column(nullable = false)
+    Integer prsMerged;
+    @Column(nullable = false)
+    Integer reviewsCompleted;
+    @Column(nullable = false)
     Integer commits ;
-    Double avg_pr_merge_hours ;
-    LocalDateTime synced_at;
+    @Column(nullable = false)
+    Double avgPrMergeHours;
+    @Column(nullable = false)
+    LocalDateTime syncedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id" , nullable = false)

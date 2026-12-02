@@ -15,14 +15,22 @@ public class JiraMetrics {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     Integer id;
-    String year;
-    String month;
-    Integer story_points_committed ;
-    Integer story_points_completed ;
-    Integer issues_resolved ;
-    Integer bugs_resolved ;
-    Integer bugs_reopened ;
-    LocalDateTime synced_at;
+    @Column(nullable = false)
+    Integer year;
+    @Column(nullable = false)
+    Integer month;
+    @Column(nullable = false)
+    Integer storyPointsCommitted;
+    @Column(nullable = false)
+    Integer storyPointsCompleted;
+    @Column(nullable = false)
+    Integer issuesResolved;
+    @Column(nullable = false)
+    Integer bugsResolved;
+    @Column(nullable = false)
+    Integer bugsReopened;
+    @Column(nullable = false)
+    LocalDateTime syncedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id" , nullable = false)

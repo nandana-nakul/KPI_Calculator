@@ -12,13 +12,21 @@ public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Integer id;
+    @Column(nullable = false)
     String name ;
+    @Column(nullable = false)
     String email;
+    @Column(nullable = false)
     String team;
+    @Column(nullable = false)
     String role ;
-    String github_username;
-    String jira_account_id ;
-    String sap_personnel_number;
+    @Column(nullable = false)
+    String githubUsername;
+    @Column(nullable = false)
+    String jiraAccountId;
+    @Column(nullable = false)
+    String sapPersonnelNumber;
+    @Column(nullable = false)
     LocalDateTime createdAt;
 
     @PrePersist

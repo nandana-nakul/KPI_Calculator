@@ -88,7 +88,7 @@ public class EmployeeService {
 
     }
 
-    public MetricsResponse getRawMetrics(String year, String month, Integer id) {
+    public MetricsResponse getRawMetrics(Integer year, Integer month, Integer id) {
         Optional<Employee> employee = employeeRepository.findById(id);
         if(employee.isEmpty())
         {
@@ -117,7 +117,7 @@ public class EmployeeService {
 
         MetricsResponse response = new MetricsResponse();
         response.setEmployeeId(id);
-        response.setMonth(year + "-" + month);
+        response.setMonth(String.format("%d-%02d", year, month));
 
         GithubResponse githubResponse = git != null ? gitHubMapper.gitResponse(git) : null;
         response.setGithub(githubResponse);

@@ -8,10 +8,10 @@ import org.springframework.stereotype.Component;
 public class GitHubMapper {
     public GithubResponse gitResponse(GithubMetrics githubMetrics) {
         GithubResponse gr = new GithubResponse();
-        gr.setPrsMerged(githubMetrics.getPrs_merged());
-        gr.setReviewsCompleted(githubMetrics.getReviews_completed());
+        gr.setPrsMerged(githubMetrics.getPrsMerged());
+        gr.setReviewsCompleted(githubMetrics.getReviewsCompleted());
         gr.setCommits(githubMetrics.getCommits());
-        gr.setAvgPrMergeHours(githubMetrics.getAvg_pr_merge_hours());
+        gr.setAvgPrMergeHours(githubMetrics.getAvgPrMergeHours());
         return gr;
 
     }

@@ -9,10 +9,10 @@ public class SapMapper {
     public SapResponse sapResponse(SapMetrics sapMetrics)
     {
         SapResponse sp = new SapResponse();
-        sp.setDaysPresent(sapMetrics.getDays_present());
-        sp.setApprovedLeaveDays(sapMetrics.getApproved_leave_days());
-        sp.setLateCheckIns(sapMetrics.getLate_check_ins());
-        sp.setWorkingDays(sapMetrics.getWorking_days());
+        sp.setDaysPresent(sapMetrics.getDaysPresent());
+        sp.setApprovedLeaveDays(sapMetrics.getApprovedLeaveDays());
+        sp.setLateCheckIns(sapMetrics.getLateCheckIns());
+        sp.setWorkingDays(sapMetrics.getWorkingDays());
         return sp;
     }
 

@@ -14,13 +14,20 @@ public class SapMetrics {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Integer id ;
-    String year;
-    String month;
-    Integer working_days ;
-    Integer days_present ;
-    Integer approved_leave_days ;
-    Integer late_check_ins;
-    LocalDateTime synced_at;
+    @Column(nullable = false)
+    Integer year;
+    @Column(nullable = false)
+    Integer month;
+    @Column(nullable = false)
+    Integer workingDays;
+    @Column(nullable = false)
+    Integer daysPresent;
+    @Column(nullable = false)
+    Integer approvedLeaveDays;
+    @Column(nullable = false)
+    Integer lateCheckIns;
+    @Column(nullable = false)
+    LocalDateTime syncedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id" , nullable = false)

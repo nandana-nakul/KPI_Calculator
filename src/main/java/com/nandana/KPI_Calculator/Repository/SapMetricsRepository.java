@@ -10,6 +10,6 @@ import java.util.Optional;
 @Repository
 public interface SapMetricsRepository extends JpaRepository<SapMetrics,Integer> {
 
-    Optional<SapMetrics> findByEmployeeIdAndYearAndMonth(Integer employeeId, String year, String month);
+    Optional<SapMetrics> findByEmployeeIdAndYearAndMonth(Integer employeeId, Integer year, Integer month);
 
 }

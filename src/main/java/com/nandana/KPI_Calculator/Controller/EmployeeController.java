@@ -29,7 +29,7 @@ public class EmployeeController {
     }
 
     @GetMapping("/employees/{id}/metrics")
-    public MetricsResponse getRawMetricsByMonth(@RequestParam String year,@RequestParam String month , @PathVariable Integer id)
+    public MetricsResponse getRawMetricsByMonth(@RequestParam Integer year,@RequestParam Integer month , @PathVariable Integer id)
     {
         return employeeService.getRawMetrics(year,month,id);
     }

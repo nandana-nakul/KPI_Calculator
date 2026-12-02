@@ -4,9 +4,9 @@ import lombok.Data;
 
 @Data
 public class JiraResponse {
-    Integer story_points_committed ;
-    Integer story_points_completed ;
-    Integer issues_resolved ;
-    Integer bugs_resolved ;
-    Integer bugs_reopened ;
+    Integer storyPointsCommitted;
+    Integer storyPointsCompleted;
+    Integer issuesResolved;
+    Integer bugsResolved;
+    Integer bugsReopened;
 }

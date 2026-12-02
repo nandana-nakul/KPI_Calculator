@@ -9,6 +9,6 @@ import java.util.Optional;
 @Repository
 public interface GitHubMetricsRepository extends JpaRepository<GithubMetrics,Integer> {
 
-    Optional<GithubMetrics> findByEmployeeIdAndYearAndMonth(Integer employeeId, String year, String month);
+    Optional<GithubMetrics> findByEmployeeIdAndYearAndMonth(Integer employeeId, Integer year, Integer month);
 
 }
