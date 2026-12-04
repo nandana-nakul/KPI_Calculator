@@ -15,20 +15,28 @@ public class JiraMetrics {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     Integer id;
+
     @Column(nullable = false)
     Integer year;
+
     @Column(nullable = false)
     Integer month;
+
     @Column(nullable = false)
     Integer storyPointsCommitted;
+
     @Column(nullable = false)
     Integer storyPointsCompleted;
+
     @Column(nullable = false)
     Integer issuesResolved;
+
     @Column(nullable = false)
     Integer bugsResolved;
+
     @Column(nullable = false)
     Integer bugsReopened;
+
     @Column(nullable = false)
     LocalDateTime syncedAt;
 
