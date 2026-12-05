@@ -96,6 +96,52 @@ public class KpiCalculator {
        }
    }
 
+   public Double overall(Double delivery,Double codeOutput, Double collaboration , Double quality ,Double attendance )
+   {
+       KpiProperties.Weight weight = kpi.getWeight();
+       double total = 0;
+       double weights  = 0;
+
+       if(delivery!= null)
+       {
+           total = total +delivery * weight.getDelivery();
+           weights = weights + weight.getDelivery();
+       }
+
+       if(codeOutput != null)
+       {
+           total = total + codeOutput * weight.getCodeOutput();
+           weights = weights + weight.getCodeOutput();
+       }
+
+       if(collaboration != null)
+       {
+           total = total + collaboration * weight.getCollaboration();
+           weights = weights + weight.getCollaboration();
+       }
+
+       if(quality !=null)
+       {
+           total = total + quality * weight.getQuality();
+           weights = weights + weight.getQuality();
+       }
+
+       if(attendance != null)
+       {
+           total = total + attendance * weight.getAttendance();
+           weights = weights + weight.getAttendance();
+       }
+
+       if(weights == 0)
+       {
+           return null;
+       }
+
+       return total / weights ;
+
+   }
+
+
 
 
 }
