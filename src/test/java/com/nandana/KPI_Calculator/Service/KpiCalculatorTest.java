@@ -1,6 +1,7 @@
 package com.nandana.KPI_Calculator.Service;
 
 import com.nandana.KPI_Calculator.Config.KpiProperties;
+import com.nandana.KPI_Calculator.DTO.KpiScores;
 import com.nandana.KPI_Calculator.Entity.GithubMetrics;
 import com.nandana.KPI_Calculator.Entity.JiraMetrics;
 import com.nandana.KPI_Calculator.Entity.SapMetrics;
@@ -80,6 +81,20 @@ public class KpiCalculatorTest {
         s.setDaysPresent(daysPresent);
         s.setApprovedLeaveDays(leaveDays);
         return s;
-
+    }
+    @Test
+    void overall_workedExample_all5() {
+        KpiScores scores = calculator.calculate(github(8, 14), jira(50, 46, 8, 1), sap(21, 20, 1));
+        assertEquals(90.1, scores.getOverall());
+    }
+    @Test
+    void overall_workedExample_noSap() {
+        KpiScores scores = calculator.calculate(github(8, 14), jira(50, 46, 8, 1), null);
+        assertNull(scores.getAttendance());
+        assertEquals(88.4, scores.getOverall());
+    }
+    @Test
+    void overall_allNull_isNull() {
+        assertNull(calculator.calculate(null, null, null).getOverall());
     }
 }

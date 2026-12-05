@@ -1,6 +1,7 @@
 package com.nandana.KPI_Calculator.Service;
 
 import com.nandana.KPI_Calculator.Config.KpiProperties;
+import com.nandana.KPI_Calculator.DTO.KpiScores;
 import com.nandana.KPI_Calculator.Entity.GithubMetrics;
 import com.nandana.KPI_Calculator.Entity.JiraMetrics;
 import com.nandana.KPI_Calculator.Entity.SapMetrics;
@@ -9,7 +10,7 @@ public class KpiCalculator {
 
     private final KpiProperties kpi;
 
-   public KpiCalculator(KpiProperties kpi)
+    public KpiCalculator(KpiProperties kpi)
    {
         this.kpi = kpi;
    }
@@ -141,6 +142,36 @@ public class KpiCalculator {
 
    }
 
+    public KpiScores calculate(GithubMetrics git , JiraMetrics jira , SapMetrics sap)
+    {
+        Double delivery = delivery(jira);
+        Double codeOutput = codeOutput(git);
+        Double collaboration = collaboration(git);
+        Double quality = quality(jira);
+        Double attendance = attendance(sap);
+        Double overall = overall(delivery , codeOutput ,collaboration , quality , attendance);
+
+
+        KpiScores scores = new KpiScores();
+
+        scores.setDelivery(round(delivery));
+        scores.setCodeOutput(round(codeOutput));
+        scores.setCollaboration(round(collaboration));
+        scores.setQuality(round(quality));
+        scores.setAttendance(round(attendance));
+        scores.setOverall(round(overall));
+        return scores;
+
+    }
+
+    private Double round(Double value)
+    {
+        if( value== null)
+        {
+            return null;
+        }
+        return Math.round(value * 10)/10.0;
+    }
 
 
 
