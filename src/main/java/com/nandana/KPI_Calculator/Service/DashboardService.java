@@ -2,6 +2,7 @@ package com.nandana.KPI_Calculator.Service;
 
 import com.nandana.KPI_Calculator.Config.KpiProperties;
 import com.nandana.KPI_Calculator.DTO.DashboardResponse;
+import com.nandana.KPI_Calculator.DTO.KpiScores;
 import com.nandana.KPI_Calculator.DTO.MonthPoint;
 import com.nandana.KPI_Calculator.Entity.Employee;
 import com.nandana.KPI_Calculator.Entity.GithubMetrics;
@@ -11,6 +12,7 @@ import com.nandana.KPI_Calculator.Repository.EmployeeRepository;
 import com.nandana.KPI_Calculator.Repository.GitHubMetricsRepository;
 import com.nandana.KPI_Calculator.Repository.JiraMetricsRepository;
 import com.nandana.KPI_Calculator.Repository.SapMetricsRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -22,7 +24,16 @@ import java.util.*;
 @Service
 public class DashboardService {
 
-    public YearMonth completeMonth()
+    @Autowired
+    GitHubMetricsRepository githubMetricsRepository;
+
+    @Autowired
+    JiraMetricsRepository jiraMetricsRepository;
+
+    @Autowired
+    SapMetricsRepository sapMetricsRepository;
+
+    public YearMonth lastCompleteMonth()
     {
         return YearMonth.from(LocalDate.now()).minusMonths(1);
     }
@@ -54,7 +65,7 @@ public class DashboardService {
         this.kpiCalculator = new KpiCalculator(kpiProperties);
     }
 
-    public DashboardResponse getDashBoard(Integer id, int months, YearMonth endMonth)
+    public DashboardResponse getDashboard(Integer id, int months, YearMonth endMonth)
     {
         Optional<Employee> employee = empRepository.findById(id);
         if(employee.isEmpty())
@@ -166,8 +177,18 @@ public class DashboardService {
         return info;
     }
 
+    public KpiScores scoresForMonth(Integer employeeId , YearMonth month)
+    {
+        int year = month.getYear();
+        int monthValue = month.getMonthValue();
 
+        GithubMetrics git = githubMetricsRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
+        JiraMetrics jira = jiraMetricsRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
+        SapMetrics sap = sapMetricsRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
 
+        return kpiCalculator.calculate(git,jira,sap);
 
+    }
 
-}
+    }
+

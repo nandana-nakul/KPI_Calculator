@@ -14,10 +14,12 @@ import com.nandana.KPI_Calculator.Repository.GitHubMetricsRepository;
 import com.nandana.KPI_Calculator.Repository.JiraMetricsRepository;
 import com.nandana.KPI_Calculator.Repository.SapMetricsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -49,32 +51,37 @@ public class EmployeeService {
     @Autowired
     SapMapper sapMapper;
 
+    @Autowired
+    DashboardService dashboardService;
+
+    @Autowired
+    private MessageSource messageSource;
 
 
     public List<EmployeeResponse> getEmployees(String team) {
 
-        List<Employee> emp = new ArrayList<>();
+        List<Employee> employees = new ArrayList<>();
 
         if(team==null || team.isEmpty())
         {
-            emp = employeeRepository.findAll();
+            employees = employeeRepository.findAll();
         }
         else
         {
-            emp = employeeRepository.findAllByTeam(team);
+            employees = employeeRepository.findAllByTeam(team);
         }
 
         List<EmployeeResponse> responses = new ArrayList<>();
-        for (Employee employee : emp)
+        for (Employee employee : employees)
         {
             EmployeeResponse er = employeeMapper.toResponse(employee);
+            addLatestScore(er);
             responses.add(er);
 
         }
         return responses;
 
     }
-
 
     public EmployeeResponse getOne(Integer id) {
         Optional<Employee> employee = employeeRepository.findById(id);
@@ -84,6 +91,7 @@ public class EmployeeService {
         }
         Employee emp = employee.get();
         EmployeeResponse response =employeeMapper.toResponse(emp);
+        addLatestScore(response);
         return response;
 
     }
@@ -129,5 +137,13 @@ public class EmployeeService {
         response.setJira(jiraResponse);
 
         return response;
+    }
+
+    private void addLatestScore(EmployeeResponse response)
+    {
+        YearMonth latest = dashboardService.lastCompleteMonth();
+        KpiScores scores = dashboardService.scoresForMonth(response.getId(), latest);
+        response.setLatestMonth(latest.toString());
+        response.setLatestOverallScore(scores.getOverall());
     }
 }

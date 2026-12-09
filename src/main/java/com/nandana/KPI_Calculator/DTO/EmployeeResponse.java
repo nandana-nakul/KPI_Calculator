@@ -13,5 +13,7 @@ public class EmployeeResponse {
     String team;
     String role ;
     String latestMonth;
-    Float latestOverallScore;
+    Double latestOverallScore;
+
+
 }
