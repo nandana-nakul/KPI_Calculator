@@ -2,15 +2,15 @@ package com.nandana.KPI_Calculator.DTO;
 
 import lombok.Data;
 
-import javax.swing.text.Highlighter;
 import java.util.List;
 
 @Data
 public class DashboardResponse {
 
     private EmployeeInfo employee;
-    private Current curr;
-    private List<MonthPoint> Months;
+    private Current current;
+    private List<MonthPoint> history;
+
 
     @Data
     public static class EmployeeInfo{

@@ -2,6 +2,7 @@ package com.nandana.KPI_Calculator.Service;
 
 import com.nandana.KPI_Calculator.Config.KpiProperties;
 import com.nandana.KPI_Calculator.DTO.DashboardResponse;
+import com.nandana.KPI_Calculator.DTO.MonthPoint;
 import com.nandana.KPI_Calculator.Entity.Employee;
 import com.nandana.KPI_Calculator.Entity.GithubMetrics;
 import com.nandana.KPI_Calculator.Entity.JiraMetrics;
@@ -10,9 +11,7 @@ import com.nandana.KPI_Calculator.Repository.EmployeeRepository;
 import com.nandana.KPI_Calculator.Repository.GitHubMetricsRepository;
 import com.nandana.KPI_Calculator.Repository.JiraMetricsRepository;
 import com.nandana.KPI_Calculator.Repository.SapMetricsRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -46,8 +45,8 @@ public class DashboardService {
     private final KpiCalculator kpiCalculator;
 
 
-    public DashboardService(EmployeeRepository empRepository, GitHubMetricsRepository gitRepository, JiraMetricsRepository jiraRepository,
-                            SapMetricsRepository sapRepository, KpiProperties kpiProperties) {
+    public DashboardService(EmployeeRepository empRepository, GitHubMetricsRepository gitRepository,
+                            JiraMetricsRepository jiraRepository, SapMetricsRepository sapRepository, KpiProperties kpiProperties) {
         this.empRepository = empRepository;
         this.gitRepository = gitRepository;
         this.jiraRepository = jiraRepository;
@@ -55,7 +54,7 @@ public class DashboardService {
         this.kpiCalculator = new KpiCalculator(kpiProperties);
     }
 
-    public DashboardResponse response(Integer id, int months, YearMonth endMonth)
+    public DashboardResponse getDashBoard(Integer id, int months, YearMonth endMonth)
     {
         Optional<Employee> employee = empRepository.findById(id);
         if(employee.isEmpty())
@@ -97,10 +96,74 @@ public class DashboardService {
             }
         }
 
+    List<MonthPoint> history = new ArrayList<>();
+        for(YearMonth month : monthList)
+        {
+            history.add(toMonthPoint(month,sapMetricsMap.get(month),jiraMetricsMap.get(month),githubMetricsMap.get(month)));
+        }
 
-        return null;
+        DashboardResponse response = new DashboardResponse();
+        response.setEmployee(toEmployeeInfo(emp));
+        response.setHistory(history);
+        response.setCurrent(toCurrent(history));
+        return response;
 
 
+
+    }
+
+    private MonthPoint toMonthPoint(YearMonth month, SapMetrics sap, JiraMetrics jira,
+                                    GithubMetrics git)
+    {
+        MonthPoint point= new MonthPoint();
+        point.setMonth(month.toString());
+        point.setScores(kpiCalculator.calculate(git,jira,sap));
+
+        if(git != null)
+        {
+            point.setPrsMerged(git.getPrsMerged());
+            point.setReviewsCompleted(git.getReviewsCompleted());
+        }
+
+        if(jira != null)
+        {
+            point.setStoryPointCommited(jira.getStoryPointsCommitted());
+            point.setReviewsCompleted(jira.getStoryPointsCompleted());
+        }
+
+        if(sap != null)
+        {
+            point.setDaysPresent(sap.getDaysPresent());
+        }
+        return point;
+    }
+
+    private DashboardResponse.Current toCurrent(List<MonthPoint> history)
+    {
+        MonthPoint last = history.get(history.size()-1);
+        MonthPoint previous = history.get(history.size()-2);
+
+        DashboardResponse.Highlights highlights = new DashboardResponse.Highlights();
+        highlights.setPrsMerged(last.getPrsMerged());
+        highlights.setReviewsCompleted(last.getReviewsCompleted());
+        highlights.setStoryPointsCompleted(last.getStoryPointCompleted());
+
+        DashboardResponse.Current current = new DashboardResponse.Current();
+        current.setMonths(last.getMonth());
+        current.setScores(last.getScores());
+        current.setPreviousOverallScores(previous.getScores().getOverall());
+        current.setHighlights(highlights);
+        return current;
+    }
+
+    private DashboardResponse.EmployeeInfo toEmployeeInfo(Employee employee)
+    {
+        DashboardResponse.EmployeeInfo info = new DashboardResponse.EmployeeInfo();
+        info.setId(employee.getId());
+        info.setName(employee.getName());
+        info.setRole(employee.getRole());
+        info.setTeam(employee.getTeam());
+        return info;
     }
 
 
