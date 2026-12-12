@@ -141,7 +141,7 @@ public class EmployeeService {
 
     private void addLatestScore(EmployeeResponse response)
     {
-        YearMonth latest = dashboardService.lastCompleteMonth();
+        YearMonth latest = YearMonth.of(2026,10);
         KpiScores scores = dashboardService.scoresForMonth(response.getId(), latest);
         response.setLatestMonth(latest.toString());
         response.setLatestOverallScore(scores.getOverall());

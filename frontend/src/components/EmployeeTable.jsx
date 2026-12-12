@@ -5,6 +5,7 @@ import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
+import BasicChip from './Chip';
 
 function EmployeeTable({ employees = [] }) {
     return (
@@ -31,7 +32,10 @@ function EmployeeTable({ employees = [] }) {
                             <TableCell align="right">{employee.team}</TableCell>
                             <TableCell align="right">{employee.role}</TableCell>
                             <TableCell align="right">{employee.latestMonth}</TableCell>
-                            <TableCell align="right">{employee.latestOverallScore}</TableCell>
+                            <TableCell align="right">
+                                <BasicChip employeeScore={employee.latestOverallScore} />
+                            </TableCell>
+
                         </TableRow>
                     ))}
                 </TableBody>
