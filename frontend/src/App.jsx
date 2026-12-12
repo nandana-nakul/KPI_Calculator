@@ -2,6 +2,7 @@
 import './App.css'
 import { useState, useEffect } from "react"
 import { getEmployees } from './api';
+import EmployeeTable from './components/EmployeeTable';
 
 function App() {
 
@@ -18,7 +19,7 @@ function App() {
 
   return (
     <div>
-      <pre>{JSON.stringify(employees, null, 2)}</pre>
+      <EmployeeTable employees={employees} />
     </div>
   );
 }

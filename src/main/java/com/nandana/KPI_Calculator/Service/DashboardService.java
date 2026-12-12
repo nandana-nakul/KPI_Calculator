@@ -24,15 +24,6 @@ import java.util.*;
 @Service
 public class DashboardService {
 
-    @Autowired
-    GitHubMetricsRepository githubMetricsRepository;
-
-    @Autowired
-    JiraMetricsRepository jiraMetricsRepository;
-
-    @Autowired
-    SapMetricsRepository sapMetricsRepository;
-
     public YearMonth lastCompleteMonth()
     {
         return YearMonth.from(LocalDate.now()).minusMonths(1);
@@ -118,9 +109,6 @@ public class DashboardService {
         response.setHistory(history);
         response.setCurrent(toCurrent(history));
         return response;
-
-
-
     }
 
     private MonthPoint toMonthPoint(YearMonth month, SapMetrics sap, JiraMetrics jira,
@@ -139,7 +127,7 @@ public class DashboardService {
         if(jira != null)
         {
             point.setStoryPointCommited(jira.getStoryPointsCommitted());
-            point.setReviewsCompleted(jira.getStoryPointsCompleted());
+            point.setStoryPointCompleted(jira.getStoryPointsCompleted());
         }
 
         if(sap != null)
@@ -182,9 +170,9 @@ public class DashboardService {
         int year = month.getYear();
         int monthValue = month.getMonthValue();
 
-        GithubMetrics git = githubMetricsRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
-        JiraMetrics jira = jiraMetricsRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
-        SapMetrics sap = sapMetricsRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
+        GithubMetrics git = gitRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
+        JiraMetrics jira = jiraRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
+        SapMetrics sap = sapRepository.findByEmployeeIdAndYearAndMonth(employeeId,year,monthValue).orElse(null);
 
         return kpiCalculator.calculate(git,jira,sap);
 

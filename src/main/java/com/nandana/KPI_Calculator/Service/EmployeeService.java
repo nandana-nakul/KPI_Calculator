@@ -62,7 +62,7 @@ public class EmployeeService {
 
         List<Employee> employees = new ArrayList<>();
 
-        if(team==null || team.isEmpty())
+        if(team==null || team.isBlank())
         {
             employees = employeeRepository.findAll();
         }
