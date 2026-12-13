@@ -3,25 +3,39 @@ import './App.css'
 import { useState, useEffect } from "react"
 import { getEmployees } from './api';
 import EmployeeTable from './components/EmployeeTable';
+import Box from '@mui/material/Box';
+
 
 function App() {
 
   const [employees, setEmployees] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
 
 
   useEffect(() => {
+    console.log("SETTING LOADING TO TRUE");
+    setLoading(true);
     getEmployees().then((data) => {
-      console.log("data fetched", data);
       setEmployees(data);
-    }).catch((err) => console.error(err));
+      setLoading(false);
+      setError("");
+    }).catch((error) => {
+      console.log("GOT ERROR", error.message)
+      setLoading(false);
+      setError(error.message);
+    });
+    console.log("SETTING LOADING TO FALSE");
   }, []);
 
   return (
-    <div>
-      <EmployeeTable employees={employees} />
-    </div>
+    <Box sx={{ padding: 4 }}>
+      <EmployeeTable employees={employees} loading={loading} error={error} />
+    </Box>
   );
 }
+
+
 
 export default App
